@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Everything comes from this site's own files: no scripts, styles, fonts or pictures from anyone else. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Crypten Wallet Organizer — every wallet secret in one encrypted workspace</title>
+  <meta name="description" content="Crypten Wallet Organizer keeps your crypto networks, wallet addresses, private keys, seed phrases and wallet passwords in one encrypted workspace, offline, on Windows, Linux and Android. Free, and never a wallet.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050b1f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crypten Wallet Organizer">
+  <meta property="og:description" content="Every wallet secret in one encrypted workspace: offline, verified on every save, free.">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="img/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="img/logo-192.png">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<!-- Line icons: the desktop app's own Glyph.java paths on its 24 x 24 grid; download, menu, mail, monitor and phone
+     are the website's, drawn the same way. -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="g-shield-lock" viewBox="0 0 24 24"><path d="M12 2.9 L19.1 5.7 V11.3 C19.1 15.9 16.1 19.5 12 21.1 C7.9 19.5 4.9 15.9 4.9 11.3 V5.7 Z M10 11.3 H14 A0.9 0.9 0 0 1 14.9 12.2 V14.9 A0.9 0.9 0 0 1 14 15.8 H10 A0.9 0.9 0 0 1 9.1 14.9 V12.2 A0.9 0.9 0 0 1 10 11.3 Z M10.4 11.3 V9.9 A1.6 1.6 0 0 1 13.6 9.9 V11.3 M12 13.55 h0.01"/></symbol>
+  <symbol id="g-shield-check" viewBox="0 0 24 24"><path d="M12 2.9 L19.1 5.7 V11.3 C19.1 15.9 16.1 19.5 12 21.1 C7.9 19.5 4.9 15.9 4.9 11.3 V5.7 Z M8.9 12.1 L11.1 14.3 L15.3 10"/></symbol>
+  <symbol id="g-layers" viewBox="0 0 24 24"><path d="M12 3.6 L20.4 8 L12 12.4 L3.6 8 Z M3.6 12 L12 16.4 L20.4 12 M3.6 16 L12 20.4 L20.4 16"/></symbol>
+  <symbol id="g-key" viewBox="0 0 24 24"><path d="M11.4 16.3 A3.7 3.7 0 1 1 4 16.3 A3.7 3.7 0 1 1 11.4 16.3 Z M10.3 13.7 L19.6 4.4 M16.3 7.7 L18.6 10 M14 10 L15.8 11.8"/></symbol>
+  <symbol id="g-padlock" viewBox="0 0 24 24"><path d="M7.6 10.6 H16.4 A2 2 0 0 1 18.4 12.6 V18.4 A2 2 0 0 1 16.4 20.4 H7.6 A2 2 0 0 1 5.6 18.4 V12.6 A2 2 0 0 1 7.6 10.6 Z M8.4 10.6 V8 A3.6 3.6 0 0 1 15.6 8 V10.6 M12 14.3 V16.7"/></symbol>
+  <symbol id="g-password" viewBox="0 0 24 24"><path d="M6.6 10.4 H17.4 A2.2 2.2 0 0 1 19.6 12.6 V18 A2.2 2.2 0 0 1 17.4 20.2 H6.6 A2.2 2.2 0 0 1 4.4 18 V12.6 A2.2 2.2 0 0 1 6.6 10.4 Z M8.2 10.4 V7.8 A3.8 3.8 0 0 1 15.8 7.8 V10.4 M8.7 15.3 h0.01 M12 15.3 h0.01 M15.3 15.3 h0.01"/></symbol>
+  <symbol id="g-info" viewBox="0 0 24 24"><path d="M21 12 A9 9 0 1 1 3 12 A9 9 0 1 1 21 12 Z M12 11 V16.6 M12 7.9 h0.01"/></symbol>
+  <symbol id="g-bolt" viewBox="0 0 24 24"><path d="M13.3 2.7 L5.7 13.4 H11.6 L10.7 21.3 L18.3 10.6 H12.4 Z"/></symbol>
+  <symbol id="g-arrow-up" viewBox="0 0 24 24"><path d="M12 19.4 V4.8 M6.4 10.4 L12 4.8 L17.6 10.4"/></symbol>
+  <symbol id="g-check" viewBox="0 0 24 24"><path d="M5 12.7 L9.7 17.4 L19.1 7.3"/></symbol>
+  <symbol id="g-warning" viewBox="0 0 24 24"><path d="M12 3.8 L20.8 19.6 H3.2 Z M12 9.8 V14 M12 16.9 h0.01"/></symbol>
+  <symbol id="g-refresh" viewBox="0 0 24 24"><path d="M19.3 13.6 A7.4 7.4 0 1 1 17.7 7.3 L19.6 8.2 M19.6 3.6 V8.2 H15"/></symbol>
+  <symbol id="g-swap" viewBox="0 0 24 24"><path d="M5 8.4 H18.6 M15.2 5 L18.6 8.4 L15.2 11.8 M19 15.6 H5.4 M8.8 12.2 L5.4 15.6 L8.8 19"/></symbol>
+  <symbol id="g-heart" viewBox="0 0 24 24"><path d="M12 20 C8.6 17.7 3.6 14.1 3.6 9.4 A4.4 4.4 0 0 1 12 7.5 A4.4 4.4 0 0 1 20.4 9.4 C20.4 14.1 15.4 17.7 12 20 Z"/></symbol>
+  <symbol id="g-globe" viewBox="0 0 24 24"><path d="M21 12 A9 9 0 1 1 3 12 A9 9 0 1 1 21 12 Z M3 12 H21 M12 3 A13 13 0 0 0 12 21 A13 13 0 0 0 12 3"/></symbol>
+  <symbol id="g-wallet" viewBox="0 0 24 24"><path d="M5.8 6.4 H18.2 A2.2 2.2 0 0 1 20.4 8.6 V17.4 A2.2 2.2 0 0 1 18.2 19.6 H5.8 A2.2 2.2 0 0 1 3.6 17.4 V8.6 A2.2 2.2 0 0 1 5.8 6.4 Z M3.6 9.6 H16.4 M5.4 6.4 L14.8 3.8 A1.2 1.2 0 0 1 16.3 4.9 V6.4 M15.4 11.6 H19.2 A1.2 1.2 0 0 1 20.4 12.8 V14.6 A1.2 1.2 0 0 1 19.2 15.8 H15.4 A1.2 1.2 0 0 1 14.2 14.6 V12.8 A1.2 1.2 0 0 1 15.4 11.6 Z M16.6 13.7 h0.01"/></symbol>
+  <symbol id="g-copy" viewBox="0 0 24 24"><path d="M10.2 8.4 H18.2 A1.8 1.8 0 0 1 20 10.2 V18.2 A1.8 1.8 0 0 1 18.2 20 H10.2 A1.8 1.8 0 0 1 8.4 18.2 V10.2 A1.8 1.8 0 0 1 10.2 8.4 Z M15.6 8.4 V5.8 A1.8 1.8 0 0 0 13.8 4 H5.8 A1.8 1.8 0 0 0 4 5.8 V13.8 A1.8 1.8 0 0 0 5.8 15.6 H8.4"/></symbol>
+  <symbol id="g-clock" viewBox="0 0 24 24"><path d="M21 12 A9 9 0 1 1 3 12 A9 9 0 1 1 21 12 Z M12 7.2 V12 L15.4 14.2"/></symbol>
+  <symbol id="g-plus" viewBox="0 0 24 24"><path d="M12 5 V19 M5 12 H19"/></symbol>
+  <symbol id="g-download" viewBox="0 0 24 24"><path d="M12 4.2 V15.4 M6.8 10.2 L12 15.4 L17.2 10.2 M5 19.6 H19"/></symbol>
+  <symbol id="g-menu" viewBox="0 0 24 24"><path d="M4.4 7 H19.6 M4.4 12 H19.6 M4.4 17 H19.6"/></symbol>
+  <symbol id="g-mail" viewBox="0 0 24 24"><path d="M5.4 5.6 H18.6 A2 2 0 0 1 20.6 7.6 V16.4 A2 2 0 0 1 18.6 18.4 H5.4 A2 2 0 0 1 3.4 16.4 V7.6 A2 2 0 0 1 5.4 5.6 Z M4.2 7.4 L12 12.8 L19.8 7.4"/></symbol>
+  <symbol id="g-monitor" viewBox="0 0 24 24"><path d="M4.8 4.4 H19.2 A1.8 1.8 0 0 1 21 6.2 V14.6 A1.8 1.8 0 0 1 19.2 16.4 H4.8 A1.8 1.8 0 0 1 3 14.6 V6.2 A1.8 1.8 0 0 1 4.8 4.4 Z M8.6 20 H15.4 M12 16.4 V20"/></symbol>
+  <symbol id="g-phone" viewBox="0 0 24 24"><path d="M9 2.8 H15 A2 2 0 0 1 17 4.8 V19.2 A2 2 0 0 1 15 21.2 H9 A2 2 0 0 1 7 19.2 V4.8 A2 2 0 0 1 9 2.8 Z M10.6 18.2 H13.4"/></symbol>
+</svg>
+<canvas class="backdrop" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="container bar-inner">
+    <a class="brand" href="#home" aria-label="Crypten Wallet Organizer, to the top">
+      <img class="brand-mark" src="img/logo-192.png" width="40" height="40" alt="">
+      <span class="brand-name"><b>Crypten</b><span>Wallet Organizer</span></span>
+    </a>
+    <button class="button button-ghost menu-button" type="button" data-menu-button aria-controls="site-nav" aria-expanded="false" hidden><svg class="glyph" aria-hidden="true"><use href="#g-menu"/></svg>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#about">What it is</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ==== Home =============================================================================================== -->
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow tone-green"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>Offline · Encrypted · Free</p>
+          <h1 id="hero-title">Every wallet secret, in one encrypted <span class="accent">workspace</span></h1>
+          <p class="hero-lead">Crypten Wallet Organizer keeps the networks you use, your wallet addresses, the private keys and seed phrases behind them, the passwords of your wallet apps and your notes in one workspace — encrypted with AES-256-GCM under a key file and its password, on your own computer or phone. It never goes online.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#download"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Download</a>
+            <a class="button button-secondary" href="#security"><svg class="glyph" aria-hidden="true"><use href="#g-shield-lock"/></svg>How it keeps them safe</a>
+          </div>
+          <p class="hero-note">Version <span data-version>0.0.1</span> · Windows and Linux · Android on its way · made by the makers of <a href="https://obi-tirips.github.io/crypten/" rel="noopener noreferrer">Crypten</a></p>
+        </div>
+        <figure class="shot">
+          <img src="img/home.webp" width="1440" height="900" alt="The desktop app's Home page: Your Crypto Workspace, with quick actions for opening a workspace, adding a network, a wallet address and a private key, re-encrypting and exporting, and a summary of the networks, wallet addresses, private keys and linked wallets." decoding="async">
+          <figcaption>The desktop app's Home page, with test data.</figcaption>
+        </figure>
+      </div>
+
+      <div class="tiles">
+        <div class="tile tone-green"><svg class="glyph" aria-hidden="true"><use href="#g-shield-lock"/></svg><b>Encrypted</b><span>AES-256-GCM, key file and password</span></div>
+        <div class="tile tone-gold"><svg class="glyph" aria-hidden="true"><use href="#g-layers"/></svg><b>Networks and addresses</b><span>Every chain you use, every address</span></div>
+        <div class="tile tone-blue"><svg class="glyph" aria-hidden="true"><use href="#g-key"/></svg><b>Keys and seed phrases</b><span>Stored once, linked to their wallets</span></div>
+        <div class="tile tone-purple"><svg class="glyph" aria-hidden="true"><use href="#g-refresh"/></svg><b>Re-encrypt</b><span>Move it all to a new key</span></div>
+        <div class="tile tone-slate"><svg class="glyph" aria-hidden="true"><use href="#g-arrow-up"/></svg><b>Export</b><span>Always complete, encrypted by default</span></div>
+      </div>
+
+      <p class="strip"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span>AES-256-GCM</span><span>SHA3-512 on every save</span><span>Every version kept</span><span>No internet</span><span>Windows, Linux, Android</span></p>
+    </div>
+  </section>
+
+  <!-- ==== What it is ========================================================================================== -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow tone-brand"><svg class="glyph" aria-hidden="true"><use href="#g-info"/></svg>What it is</p>
+        <h2 id="about-title">A safe, not a <span class="accent">wallet</span></h2>
+        <p class="section-lead">People keep these secrets in text files, in photos and on paper. Crypten Wallet Organizer gives them one encrypted, verified and crash-safe place — made by the makers of Crypten, on Crypten's engine.</p>
+      </header>
+      <div class="cards cards-2">
+        <article class="card tone-green">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-wallet"/></svg></span>
+          <h3>What it keeps</h3>
+          <ul class="promises">
+            <li><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg><span>The networks you use, each with its symbol and your notes.</span></li>
+            <li><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg><span>Your wallet addresses: label, network, derivation path, the wallet app's password, whether it is still in use, and your notes. An address is required; everything is stored exactly as you typed it.</span></li>
+            <li><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg><span>The private keys and seed phrases behind them — a seed phrase with its passphrase — each stored once, with a nickname of its own, and linked to every address that uses it.</span></li>
+            <li><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg><span>A history of what changed, which names labels and shortened addresses and never a secret.</span></li>
+          </ul>
+        </article>
+        <article class="card tone-red">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-warning"/></svg></span>
+          <h3>What it never does</h3>
+          <ul class="promises">
+            <li><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span>It is not a wallet: it never holds or moves funds and signs nothing.</span></li>
+            <li><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span>It never connects to the internet: nothing is sent anywhere, nothing is checked online.</span></li>
+            <li><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span>It never checks an address, a private key or a seed phrase: copy them exactly.</span></li>
+            <li><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span>It cannot recover a lost key file or password — nobody can.</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== Features ============================================================================================ -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow tone-gold"><svg class="glyph" aria-hidden="true"><use href="#g-bolt"/></svg>Features</p>
+        <h2 id="features-title">Everything in its <span class="accent">place</span></h2>
+        <p class="section-lead">The same workspace on a computer and on a phone: one key file, one password, and every change saved the moment you confirm it.</p>
+      </header>
+      <div class="cards cards-3">
+        <article class="card feature tone-gold">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-layers"/></svg></span>
+          <h3>Networks</h3>
+          <p>Add the networks you use — common ones are ready to pick — and see at a glance how many wallets each one holds.</p>
+        </article>
+        <article class="card feature tone-gold">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-wallet"/></svg></span>
+          <h3>Wallet addresses</h3>
+          <p>Each address with its label, its network, its derivation path, the wallet app's password and your notes. Search them all, and filter by network, by key or seed phrase, by password, active or not.</p>
+        </article>
+        <article class="card feature tone-blue">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-key"/></svg></span>
+          <h3>Private keys and seed phrases</h3>
+          <p>Stored once and linked to every address that uses them: one key, many addresses. Shown only when you ask, for 30 seconds, then hidden again.</p>
+        </article>
+        <article class="card feature tone-purple">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg></span>
+          <h3>Copy, then forget</h3>
+          <p>Copy an address, a private key or a seed phrase into a wallet app, and the clipboard is cleared again after the time you choose — 60 seconds unless you change it, on a computer and on Android — while the app counts it down. Paste brings them in the same way: beside each field of a new wallet, which offers Copy once it holds the value.</p>
+        </article>
+        <article class="card feature tone-green">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg></span>
+          <h3>Workspace Security</h3>
+          <p>One active key per workspace. Change its password, or re-encrypt the whole workspace — every kept version with it — under a new key, step by step, with every file verified at the end.</p>
+        </article>
+        <article class="card feature tone-slate">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-clock"/></svg></span>
+          <h3>Every version kept</h3>
+          <p>Every confirmed change is saved at once as a new version, and every earlier one stays until you delete it. Any of them can be restored.</p>
+        </article>
+        <article class="card feature tone-slate">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-arrow-up"/></svg></span>
+          <h3>Export and import</h3>
+          <p>An export always holds everything — every network, wallet, private key, seed phrase, password and note — and never the activity history: encrypted with your key, or as plain JSON behind a warning. An import merges everything it reads.</p>
+        </article>
+        <article class="card feature tone-blue">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg></span>
+          <h3>Android: fingerprint, face or PIN</h3>
+          <p>Unlock with your fingerprint or face, where Android rates it as strong, or with a PIN — five wrong PINs delete it. No one can take a screenshot of the app, and it locks itself when you leave it.</p>
+        </article>
+        <article class="card feature tone-brand">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-monitor"/></svg></span>
+          <h3>Windows and Linux</h3>
+          <p>An installer, a portable folder, a launcher or a single jar on Windows; a jar on Linux. The workspace locks itself after five idle minutes, unless you choose another time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== Security ============================================================================================ -->
+  <section class="section" id="security" aria-labelledby="security-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow tone-green"><svg class="glyph" aria-hidden="true"><use href="#g-shield-lock"/></svg>Security</p>
+        <h2 id="security-title">Built so that nothing gets <span class="accent">lost</span></h2>
+        <p class="section-lead">The engine underneath is Crypten's: the same key file, the same encrypted container, the same journal and the same crash tests, with the workspace on top.</p>
+      </header>
+      <div class="cards cards-3">
+        <article class="card tone-green">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-password"/></svg></span>
+          <h3>Key file and password</h3>
+          <p>The app makes your key file; you choose its password, write it down and type it again to prove it. Without both, no workspace and no encrypted export can be opened — by anyone.</p>
+        </article>
+        <article class="card tone-blue">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-padlock"/></svg></span>
+          <h3>AES-256-GCM</h3>
+          <p>The workspace is encrypted in authenticated 1 MiB segments, under a fresh key for every file derived from your key file, which Argon2id locks with your password.</p>
+        </article>
+        <article class="card tone-gold">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg></span>
+          <h3>Verified on every save</h3>
+          <p>Every save writes the SHA3-512 of the plain data and of the encrypted file beside it, and is decrypted again and compared before it is kept. Every open checks both.</p>
+        </article>
+        <article class="card tone-purple">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-refresh"/></svg></span>
+          <h3>Crash-safe</h3>
+          <p>Every save is written down step by step before it starts. If the computer stops halfway, the next start finishes it or rolls it back: you get the version before or the version after, never half of one.</p>
+        </article>
+        <article class="card tone-slate">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-layers"/></svg></span>
+          <h3>Crypten's formats</h3>
+          <p>The key file, the encrypted file and its hash files are Crypten's own formats, so Crypten itself can open a workspace or an encrypted export if this app ever cannot.</p>
+        </article>
+        <article class="card tone-brand">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-globe"/></svg></span>
+          <h3>Offline, always</h3>
+          <p>No account, no servers, no analytics, no tracking, no crash reports. The Android app has no permission to use the internet at all, and the build fails if a library asks for one.</p>
+        </article>
+      </div>
+
+      <article class="card under-the-hood">
+        <h3>Under the hood</h3>
+        <dl>
+          <dt>Encryption</dt><dd>AES-256-GCM (Crypten's cryptography version CV1, through Bouncy Castle), in authenticated 1 MiB segments</dd>
+          <dt>Key file</dt><dd>Crypten's <code>crypten-key/1</code>, locked with your password through Argon2id</dd>
+          <dt>Checks</dt><dd>SHA3-512 of the plain data and of the encrypted file, beside every version</dd>
+          <dt>Workspace</dt><dd>JSON (<code>crypten-wallet-data/1</code>), in memory only while it is open; on the disk only encrypted</dd>
+          <dt>Signatures</dt><dd>ML-DSA-87 (FIPS 204), over the donation details and every release</dd>
+        </dl>
+      </article>
+
+      <aside class="warning" aria-labelledby="warning-title">
+        <h3 id="warning-title"><svg class="glyph" aria-hidden="true"><use href="#g-warning"/></svg>We will never ask for your password, your keys or your data</h3>
+        <p>No one from Crypten Wallet Organizer — not our developers, not our “company” (we are not classified and operated as a company), truly no one — will ever ask you for your password, your key files, your private keys, your seed phrases or any of your data. Not by email, not in a message, not on the phone, not for any reason.</p>
+        <div class="warning-points">
+          <div>
+            <h4>Beware of fake emails</h4>
+            <p>Scammers may copy our name and our look. Write only to our official address, the one shown under Contact, and always check who a message really comes from before you answer it, open its links or download what it sends.</p>
+          </div>
+          <div>
+            <h4>Lost means lost</h4>
+            <p>If you forget your password or lose your key file, we cannot recover them — and neither can anyone else. That is not a flaw: strong encryption is built so that it can never be broken or reversed.</p>
+          </div>
+          <div>
+            <h4>Distrust every “recovery” offer</h4>
+            <p>Whoever offers to recover your password or to open your workspace without the key is promising what strong encryption is made to prevent. Think a hundred times before you send your keys, seed phrases or files to anyone.</p>
+          </div>
+        </div>
+        <p class="warning-again">Once more: we will never ask for your password, your keys or your data.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==== Download ============================================================================================ -->
+  <section class="section" id="download" aria-labelledby="download-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow tone-brand"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Download</p>
+        <h2 id="download-title">Get Crypten Wallet <span class="accent">Organizer</span></h2>
+        <p class="section-lead">Version <span data-version>0.0.1</span> for Windows and Linux; Android is on its way to Google Play. No account and no sign-up: download it and start.</p>
+      </header>
+
+      <div class="release">
+        <img src="img/logo-192.png" width="64" height="64" alt="">
+        <div>
+          <p class="release-name">Crypten Wallet Organizer <span data-version>0.0.1</span></p>
+          <p class="release-meta">Free · Windows · Linux · Android on its way</p>
+        </div>
+      </div>
+
+      <div class="tabs" data-tabs="os">
+        <div class="tablist" role="tablist" aria-label="Your system">
+          <button class="tab" type="button" role="tab" id="tab-windows" aria-controls="os-windows" aria-selected="true"><svg class="glyph" aria-hidden="true"><use href="#g-monitor"/></svg>Windows</button>
+          <button class="tab" type="button" role="tab" id="tab-android" aria-controls="os-android" aria-selected="false" tabindex="-1"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android</button>
+          <button class="tab" type="button" role="tab" id="tab-linux" aria-controls="os-linux" aria-selected="false" tabindex="-1"><svg class="glyph" aria-hidden="true"><use href="#g-monitor"/></svg>Linux</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="os-windows" aria-labelledby="tab-windows" tabindex="0">
+          <h3 class="panel-title">Windows</h3>
+          <div class="runners">
+            <article class="runner tone-brand" id="runner-installer">
+              <p class="runner-badge">Recommended</p>
+              <h4><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Installer</h4>
+              <p>Installs Crypten Wallet Organizer with its own Java into Program Files, with a Start-menu entry. Uninstall it from Windows' settings; your key files and workspaces stay where you saved them.</p>
+              <p class="runner-needs"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>Needs nothing else</p>
+              <a class="button button-primary button-block" href="https://github.com/obi-tirips/crypten-wallet-organizer/releases/download/v0.0.1/crypten-wallet-organizer_v0.0.1_embeddedJRE27.exe">
+                <svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Download installer
+              </a>
+              <p class="runner-file">crypten-wallet-organizer_v0.0.1_embeddedJRE27.exe</p>
+              <details class="runner-proof">
+                <summary>Signature and SHA3-512</summary>
+                <div class="runner-proof-body">
+                  <p class="runner-proof-label">SHA3-512</p>
+                  <code class="hash hash-groups" id="sha3-installer" data-sha3>b4cc2804 4f884085 289a28f4 274f1c93 6f8d3b1e dd66d384 9799b869 422f65f2 c7733992 696571d9 9be2d3b5 8a73a849 5927dacc 7ff08a98 20cfa6e8 154a50be</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#sha3-installer" data-copy-joined data-copied="The installer's SHA3-512 is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy SHA3-512</span></button>
+                  <p class="runner-proof-label">Signature</p>
+                  <code class="hash runner-signature" id="signature-installer" data-signature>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</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#signature-installer" data-copied="The installer's signature is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy signature</span></button>
+                </div>
+              </details>
+            </article>
+            <article class="runner tone-green" id="runner-portable">
+              <h4><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Portable</h4>
+              <p>Unzip it anywhere and run <code>CryptenWalletOrganizer.exe</code>. Nothing is installed, and it carries its own Java.</p>
+              <p class="runner-needs"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>Needs nothing else</p>
+              <a class="button button-secondary button-block" href="https://github.com/obi-tirips/crypten-wallet-organizer/releases/download/v0.0.1/crypten-wallet-organizer_v0.0.1_embeddedJRE27.zip">
+                <svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Download .zip
+              </a>
+              <p class="runner-file">crypten-wallet-organizer_v0.0.1_embeddedJRE27.zip</p>
+              <details class="runner-proof">
+                <summary>Signature and SHA3-512</summary>
+                <div class="runner-proof-body">
+                  <p class="runner-proof-label">SHA3-512</p>
+                  <code class="hash hash-groups" id="sha3-portable" data-sha3>619cfb7c ff39cdde 025ab018 4ae4fefd 732724f1 cad87f90 59f2d976 2ac47adf 009ab8ae 355e7089 061e4be1 01c49e22 be3dec12 5a4a879a 5f1786f2 9292eaa2</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#sha3-portable" data-copy-joined data-copied="The .zip's SHA3-512 is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy SHA3-512</span></button>
+                  <p class="runner-proof-label">Signature</p>
+                  <code class="hash runner-signature" id="signature-portable" data-signature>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</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#signature-portable" data-copied="The .zip's signature is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy signature</span></button>
+                </div>
+              </details>
+            </article>
+            <article class="runner tone-blue" id="runner-launcher">
+              <h4><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Launcher</h4>
+              <p>A small download that runs on the Java already on your computer.</p>
+              <p class="runner-needs"><svg class="glyph" aria-hidden="true"><use href="#g-info"/></svg>Needs Java 25 or newer</p>
+              <a class="button button-secondary button-block" href="https://github.com/obi-tirips/crypten-wallet-organizer/releases/download/v0.0.1/crypten-wallet-organizer_v0.0.1.exe">
+                <svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Download .exe
+              </a>
+              <p class="runner-file">crypten-wallet-organizer_v0.0.1.exe</p>
+              <details class="runner-proof">
+                <summary>Signature and SHA3-512</summary>
+                <div class="runner-proof-body">
+                  <p class="runner-proof-label">SHA3-512</p>
+                  <code class="hash hash-groups" id="sha3-launcher" data-sha3>90d3855a d0c5c6ef 72053844 1d323f1c 7a5dc7c3 5ff66bbd c8d7137f 7acec1f3 f6e79b5d 41109202 63b43366 f16a4b43 f5c12f6c a8ee84e5 26782386 c347cb76</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#sha3-launcher" data-copy-joined data-copied="The .exe's SHA3-512 is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy SHA3-512</span></button>
+                  <p class="runner-proof-label">Signature</p>
+                  <code class="hash runner-signature" id="signature-launcher" data-signature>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</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#signature-launcher" data-copied="The .exe's signature is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy signature</span></button>
+                </div>
+              </details>
+            </article>
+            <article class="runner tone-purple" id="runner-jar">
+              <h4><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Jar</h4>
+              <p>The app in one file. Double-click it, or run <code>java -jar crypten-wallet-organizer_v0.0.1.jar</code>.</p>
+              <p class="runner-needs"><svg class="glyph" aria-hidden="true"><use href="#g-info"/></svg>Needs Java 25 or newer</p>
+              <a class="button button-secondary button-block" href="https://github.com/obi-tirips/crypten-wallet-organizer/releases/download/v0.0.1/crypten-wallet-organizer_v0.0.1.jar">
+                <svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Download .jar
+              </a>
+              <p class="runner-file">crypten-wallet-organizer_v0.0.1.jar</p>
+              <details class="runner-proof">
+                <summary>Signature and SHA3-512</summary>
+                <div class="runner-proof-body">
+                  <p class="runner-proof-label">SHA3-512</p>
+                  <code class="hash hash-groups" id="sha3-jar" data-sha3>6d482782 72302c1a c9cabfd7 f4cd7c83 e3b06e84 9e66c038 047c27bd 135af471 0da8a89b 3bd17213 7fed3206 aec9460a c362d666 816b69b7 1feb0df1 abe76d6e</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#sha3-jar" data-copy-joined data-copied="The .jar's SHA3-512 is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy SHA3-512</span></button>
+                  <p class="runner-proof-label">Signature</p>
+                  <code class="hash runner-signature" id="signature-jar" data-signature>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</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#signature-jar" data-copied="The .jar's signature is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy signature</span></button>
+                </div>
+              </details>
+            </article>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="os-android" aria-labelledby="tab-android" tabindex="0">
+          <h3 class="panel-title">Android</h3>
+          <div class="card soon tone-green">
+            <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg></span>
+            <div>
+              <h4>On its way to Google Play</h4>
+              <p>The Android app is finished too: the same workspaces and key files, unlocked with your fingerprint, your face or a PIN, and no permission to use the internet. It comes through Google Play only; the link appears here once it is published.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="os-linux" aria-labelledby="tab-linux" tabindex="0">
+          <h3 class="panel-title">Linux</h3>
+          <div class="runners runners-single">
+            <article class="runner tone-brand" id="runner-linux">
+              <h4><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Jar for Linux</h4>
+              <p>The app in one file, with JavaFX for Linux (x64). Run <code>java -jar crypten-wallet-organizer_v0.0.1_linux.jar</code>, or open it from your desktop.</p>
+              <p class="runner-needs"><svg class="glyph" aria-hidden="true"><use href="#g-info"/></svg>Needs Java 25 or newer</p>
+              <a class="button button-primary button-block" href="https://github.com/obi-tirips/crypten-wallet-organizer/releases/download/v0.0.1/crypten-wallet-organizer_v0.0.1_linux.jar">
+                <svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Download for Linux
+              </a>
+              <p class="runner-file">crypten-wallet-organizer_v0.0.1_linux.jar</p>
+              <details class="runner-proof">
+                <summary>Signature and SHA3-512</summary>
+                <div class="runner-proof-body">
+                  <p class="runner-proof-label">SHA3-512</p>
+                  <code class="hash hash-groups" id="sha3-linux" data-sha3>8a5f99ba 1ada4481 606662f2 2f9bcc6b 6355fead 9491052a 0b8237b3 d50fefc3 2fdc043b 2a933596 d5cdfb94 cb949712 14d8bbe5 b4da9144 5cd7a83e a4549fd4</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#sha3-linux" data-copy-joined data-copied="The Linux jar's SHA3-512 is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy SHA3-512</span></button>
+                  <p class="runner-proof-label">Signature</p>
+                  <code class="hash runner-signature" id="signature-linux" data-signature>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</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#signature-linux" data-copied="The Linux jar's signature is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy signature</span></button>
+                </div>
+              </details>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards cards-2 download-notes">
+        <aside class="card tone-amber">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-key"/></svg></span>
+          <h3>Before your first start</h3>
+          <p>Nothing can be opened without <strong>both</strong> the key file and its password — the app says so at its first start, and we say it here. Keep a copy of your key file somewhere safe, write its password down where only you can find it, and make an encrypted export of your workspace now and then.</p>
+        </aside>
+        <aside class="card tone-green" id="check-download">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg></span>
+          <h3>Check your download</h3>
+          <p>Every file here is signed with Crypten Wallet Organizer's own ML-DSA-87 key (FIPS 204, context <code>crypten-wallet-organizer-release-v1</code>), and its signature and SHA3-512 are shown under it. The desktop app's About shows the key's fingerprint, to compare with this one:</p>
+          <code class="hash hash-groups" data-key-fingerprint>e587ee6b 9828b58e 2ad5d69c b12b4750 2885e1da 418da0c7 4dff7dcf 121a7675 16d4ff08 7e1bb096 40295801 37af073f 36834faa 7601f13f d75efc61 ffbc2e10</code>
+          <p data-key-file>The public key itself, in Base58: <a href="crypten-wallet-organizer-signing-public-key.txt">crypten-wallet-organizer-signing-public-key.txt</a>.</p>
+          <p>Check this SHA3-512 with a second tool as well, one that is not Crypten Wallet Organizer: a copy of it that was tampered with could call any file genuine. Free tools that compute it:</p>
+          <ul class="commands">
+            <li><span>Windows 11 24H2 or newer, built in</span><code>certutil -hashfile &lt;file&gt; SHA3-512</code></li>
+            <li><span>Linux, with OpenSSL, installed on most distributions</span><code>openssl dgst -sha3-512 &lt;file&gt;</code></li>
+            <li><span>Windows and Linux, with Python 3 (on Windows, py instead of python3)</span><code>python3 -c "import hashlib,sys; print(hashlib.sha3_512(open(sys.argv[1],'rb').read()).hexdigest())" &lt;file&gt;</code></li>
+            <li><span>Any Windows, in Git Bash, from Git for Windows</span><code>openssl dgst -sha3-512 &lt;file&gt;</code></li>
+          </ul>
+          <p class="muted"><code>&lt;file&gt;</code> is the file you downloaded.</p>
+        </aside>
+      </div>
+
+      <aside class="card tone-amber update" aria-labelledby="update-title">
+        <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-warning"/></svg></span>
+        <h3 id="update-title">Before you update, keep the version you have</h3>
+        <p>Every new version of Crypten Wallet Organizer is made to open the workspaces and exports earlier versions wrote. Still, keep the version you use now until the new one has opened your workspace, and make an encrypted export before you update.</p>
+        <p>Earlier versions are, in most cases, still in the download history of the organizer's releases on GitHub (github.com/obi-tirips/crypten-wallet-organizer/releases) — but your own copy of the runner you use now is the one you can count on.</p>
+        <p>Google Play installs updates on its own: to keep this version until you have checked a new one, open Crypten Wallet Organizer in Google Play, tap the three-dot menu and untick Enable auto update.</p>
+      </aside>
+
+      <aside class="card tone-purple update" aria-labelledby="recovery-title">
+        <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-refresh"/></svg></span>
+        <h3 id="recovery-title">If a new version cannot open your workspace</h3>
+        <p>Every new version of Crypten Wallet Organizer is made to open what earlier versions wrote. If one ever cannot, nothing is lost: the workspace's files are untouched, and the version that wrote them still opens them.</p>
+        <ol class="recovery-steps">
+          <li>Get the older version — the one you used last. Your own copy is the safest; earlier versions are, in most cases, in the download history of the organizer's releases on GitHub (github.com/obi-tirips/crypten-wallet-organizer/releases).</li>
+          <li>In the older version, open the workspace and make an encrypted export of everything (Export, encryption on).</li>
+          <li>Keep the export and its two hash files in a place only you can reach, with the key file that sealed it.</li>
+          <li>Open the newer version and restore that export as a new workspace (Restore Secure Workspace, on Home or Import), with the same key.</li>
+          <li>Check that every network, wallet, private key and seed phrase is there before you use the newer version alone. Keep the older version's workspace until you have.</li>
+        </ol>
+        <p>Which version wrote it: the workspace's description (crypten-wallet-workspace.properties, a text file in its folder) names the app and version that created it and that saved it last, and a key file names the version that made it.</p>
+        <p>On a computer, keep each version's runner in a folder of its own. Only one Crypten Wallet Organizer runs at a time: exit one before you start the other.</p>
+        <p>Google Play offers only its newest version, so an older Android app cannot be installed from it again. Keep it from coming to that: keep a recent encrypted export and a copy of its key file away from the phone (Export; Workspace Security, Export Key Info). If a newer version ever cannot open your workspace, restore that export with the desktop app of the version that made it — it reads the Android app's exports and key files — and follow these steps there.</p>
+        <p>The last resort, if no version opens it: Crypten itself — the file encryption app the organizer is built on — decrypts a workspace (workspace.json.crypten in its folder) or an encrypted export to its plain JSON, with the same key file and password. Keep that JSON only as long as you need it.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==== Donate ============================================================================================== -->
+  <section class="section" id="donate" aria-labelledby="donate-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow tone-red"><svg class="glyph" aria-hidden="true"><use href="#g-heart"/></svg>Donate</p>
+        <h2 id="donate-title">Support Crypten Wallet <span class="accent">Organizer</span></h2>
+        <p class="section-lead">It is free, has no advertising and collects nothing. If it is useful to you, a donation keeps it going.</p>
+      </header>
+
+      <div class="donate">
+        <article class="card tone-red">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-heart"/></svg></span>
+          <h3>Thank you for thinking of it</h3>
+          <p>Crypten Wallet Organizer is made without any commercial purpose: no price, no subscription, no ads, nothing to buy inside it. A donation unlocks nothing — the app is the same for everyone — but it pays for the time it takes to keep it current, to answer every message and to fix every fault.</p>
+          <ul class="promises">
+            <li><svg class="glyph" aria-hidden="true"><use href="#g-refresh"/></svg><span>New versions as Windows, Linux, Android and cryptography move on.</span></li>
+            <li><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg><span>Answers to every email, and fixes for every bug reported.</span></li>
+            <li><svg class="glyph" aria-hidden="true"><use href="#g-layers"/></svg><span>Crypten, the organizer and the software still to come.</span></li>
+          </ul>
+        </article>
+
+        <div class="card">
+          <h3>How to donate</h3>
+          <p class="muted">Scan a code with your wallet app, or copy the address. Send only the cryptocurrency a card names, on the network it names: coins sent on another network can be lost for good.</p>
+
+          <div class="tabs wallet-menu" data-tabs="wallet">
+            <div class="tablist coin-list" role="tablist" aria-label="Cryptocurrency" aria-orientation="vertical">
+              <button class="tab coin" type="button" role="tab" id="coin-bitcoin" aria-controls="wallet-bitcoin" aria-selected="true"><span class="coin-ticker">BTC</span><span class="coin-name">Bitcoin</span></button>
+              <button class="tab coin" type="button" role="tab" id="coin-ethereum" aria-controls="wallet-ethereum" aria-selected="false" tabindex="-1"><span class="coin-ticker">ETH</span><span class="coin-name">Ethereum USDC USDT</span></button>
+              <button class="tab coin" type="button" role="tab" id="coin-solana" aria-controls="wallet-solana" aria-selected="false" tabindex="-1"><span class="coin-ticker">SOL</span><span class="coin-name">Solana USDC USDT</span></button>
+              <button class="tab coin" type="button" role="tab" id="coin-polkadot" aria-controls="wallet-polkadot" aria-selected="false" tabindex="-1"><span class="coin-ticker">DOT</span><span class="coin-name">Polkadot</span></button>
+              <button class="tab coin" type="button" role="tab" id="coin-kaspa" aria-controls="wallet-kaspa" aria-selected="false" tabindex="-1"><span class="coin-ticker">KAS</span><span class="coin-name">Kaspa</span></button>
+            </div>
+
+            <div>
+              <!-- The wallets of support.yaml, in its order; core-desktop's WebsiteTest compares them. -->
+              <article class="tabpanel wallet" role="tabpanel" id="wallet-bitcoin" aria-labelledby="coin-bitcoin">
+                <div class="wallet-qr" data-qr></div>
+                <div>
+                  <h4 class="wallet-name">Bitcoin</h4>
+                  <p class="wallet-network">Bitcoin mainnet</p>
+                  <code class="wallet-address" id="address-bitcoin">bc1qd2tm89qnqzudc9z6ylx6vae7gapsfqzdf0flcc</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#address-bitcoin" data-copied="The Bitcoin address is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy address</span></button>
+                </div>
+              </article>
+              <article class="tabpanel wallet" role="tabpanel" id="wallet-ethereum" aria-labelledby="coin-ethereum">
+                <div class="wallet-qr" data-qr></div>
+                <div>
+                  <h4 class="wallet-name">Ethereum USDC USDT</h4>
+                  <p class="wallet-network">Ethereum mainnet (ERC-20)</p>
+                  <code class="wallet-address" id="address-ethereum">0x902cF27b4bc49D3b7F0dcd6D16923F7D1f1Cac13</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#address-ethereum" data-copied="The Ethereum USDC USDT address is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy address</span></button>
+                </div>
+              </article>
+              <article class="tabpanel wallet" role="tabpanel" id="wallet-solana" aria-labelledby="coin-solana">
+                <div class="wallet-qr" data-qr></div>
+                <div>
+                  <h4 class="wallet-name">Solana USDC USDT</h4>
+                  <p class="wallet-network">Solana mainnet</p>
+                  <code class="wallet-address" id="address-solana">CwBWtPCXKJgT2DQMcfCRvA7CzRSqkGcmysKeeYbQr4jb</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#address-solana" data-copied="The Solana USDC USDT address is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy address</span></button>
+                </div>
+              </article>
+              <article class="tabpanel wallet" role="tabpanel" id="wallet-polkadot" aria-labelledby="coin-polkadot">
+                <div class="wallet-qr" data-qr></div>
+                <div>
+                  <h4 class="wallet-name">Polkadot</h4>
+                  <p class="wallet-network">Polkadot mainnet</p>
+                  <code class="wallet-address" id="address-polkadot">16aeK655ggi65xdyuPABaRDESUc8R78KfziBpQpQ9TnLybqP</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#address-polkadot" data-copied="The Polkadot address is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy address</span></button>
+                </div>
+              </article>
+              <article class="tabpanel wallet" role="tabpanel" id="wallet-kaspa" aria-labelledby="coin-kaspa">
+                <div class="wallet-qr" data-qr></div>
+                <div>
+                  <h4 class="wallet-name">Kaspa</h4>
+                  <p class="wallet-network">Kaspa mainnet</p>
+                  <code class="wallet-address" id="address-kaspa">kaspa:qr50z3dhxf346r0xmkj9p6h8evx8yvxu8y4t5v7h22wnysz7umwv7dlefqefy</code>
+                  <button class="button button-secondary copy" type="button" data-copy="#address-kaspa" data-copied="The Kaspa address is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy address</span></button>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="muted">Send only on the card's network. Compare the address you paste with the one here, character by character.</p>
+
+          <div class="fingerprint">
+            <h3>Check the addresses</h3>
+            <p class="muted">Every copy of Crypten Wallet Organizer checks its donation details — these addresses, our contact address and the name of its developer, Obi Tirips — against their SHA3-512 fingerprint each time it starts, and does not start if they differ. This is that fingerprint:</p>
+            <code class="hash" id="donation-hash">3e75167db835aa31d405f1de6b35aa4a899d8a275b27ff4519d5b368a479d632c493f484d2d6becbfcee770b93ab89fddb9f0a16b198e14593c4e008a946f8a8</code>
+            <button class="button button-ghost copy" type="button" data-copy="#donation-hash" data-copied="The fingerprint is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy fingerprint</span></button>
+            <p class="muted">They are signed, too, with the organizer's own ML-DSA-87 key, which every copy carries and checks them against — the key under <a href="#check-download">Check your download</a>:</p>
+            <code class="hash hash-groups" data-key-fingerprint>e587ee6b 9828b58e 2ad5d69c b12b4750 2885e1da 418da0c7 4dff7dcf 121a7675 16d4ff08 7e1bb096 40295801 37af073f 36834faa 7601f13f d75efc61 ffbc2e10</code>
+          </div>
+        </div>
+      </div>
+
+      <article class="card tone-blue refunds">
+        <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-swap"/></svg></span>
+        <h3>Sent too much, or the wrong amount?</h3>
+        <p>A donation sent by mistake goes back when you ask within the time below — all of it, or the part you did not mean to give. Write to us (under <a href="#contact">Contact</a>, or on About in the desktop app: Request to change a donation).</p>
+        <ol class="rules">
+          <li>Write to us within 30 days of the day you sent the donation.</li>
+          <li>Send us the donation's transaction id.</li>
+          <li>Send us the wallet address you sent it from — the same one the transaction shows.</li>
+          <li>We send it back — all of it, or the part you did not mean to give — only to that same address.</li>
+        </ol>
+        <p class="muted">Why so strict: someone who never donated could claim a donation and ask for it to be sent to them. The transaction id and the address it came from show that the donation is yours, and it goes back nowhere else.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==== Questions =========================================================================================== -->
+  <section class="section" id="faq" aria-labelledby="faq-title" data-nav="contact">
+    <div class="container container-narrow">
+      <header class="section-head">
+        <p class="eyebrow tone-blue"><svg class="glyph" aria-hidden="true"><use href="#g-info"/></svg>Questions</p>
+        <h2 id="faq-title">Good questions, straight <span class="accent">answers</span></h2>
+      </header>
+      <div class="faq">
+        <details>
+          <summary>Is it a wallet?</summary>
+          <p>No. It holds no funds, moves no money, signs no transaction and talks to no network. It keeps what you type — the addresses, keys, seed phrases and passwords of the wallets you already have — encrypted, and nothing else.</p>
+        </details>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>Yes, for everyone. There is no account, no subscription, no advertising and nothing to buy inside it. Donations keep it going, but they are never required and unlock nothing.</p>
+        </details>
+        <details>
+          <summary>What if I forget my password or lose my key file?</summary>
+          <p>Then the workspace and every encrypted export made with that key cannot be opened again — not by you, not by us, not by anyone. That is what strong encryption is for. Keep a copy of your key file somewhere safe, and its password where only you can find it.</p>
+        </details>
+        <details>
+          <summary>Does it send anything anywhere?</summary>
+          <p>No. It works only on your device: no cloud, no account, no telemetry, no crash reports. The Android app does not even have permission to use the internet.</p>
+        </details>
+        <details>
+          <summary>Why does it never check an address or a seed phrase?</summary>
+          <p>Because checking would mean knowing every network's rules, or asking a network — and it talks to none. It stores everything exactly as you typed it, and asks you, at every field that takes one, to copy it exactly and compare it character by character.</p>
+        </details>
+        <details>
+          <summary>What if my computer stops while it is saving?</summary>
+          <p>Nothing is lost. Every save is written down step by step before it starts, so the next start finishes it or rolls it back: you get the version before or the version after, never half of one.</p>
+        </details>
+        <details>
+          <summary>How do I move to another computer or a phone?</summary>
+          <p>Take your key file with you, and either a copy of the workspace's folder or an encrypted export. Add the key file on the other device, unlock it with its password, and open the folder or restore the export. Every device reads the same files.</p>
+        </details>
+        <details>
+          <summary>Can Crypten open my workspace?</summary>
+          <p>Yes. The key file, the encrypted file and its hash files are Crypten's own formats, so <a href="https://obi-tirips.github.io/crypten/" rel="noopener noreferrer">Crypten</a> can open a workspace or an encrypted export if this app ever cannot — the workspace inside is a JSON file.</p>
+        </details>
+        <details>
+          <summary>Will someone from Crypten Wallet Organizer ever contact me?</summary>
+          <p>Only to answer when you write to us, and only from <a href="mailto:obi.tirips@gmail.com">obi.tirips@gmail.com</a>. No one from Crypten Wallet Organizer will ever ask for your password, your keys or your data: a message that does is not from us.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== Contact ============================================================================================= -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow tone-brand"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>Contact</p>
+        <h2 id="contact-title">Write to <span class="accent">us</span></h2>
+        <p class="section-lead">A bug, an idea, something that should work differently, or a donation to send back: pick what you are writing about, and its email template shows beside it — an example to copy into a new message in your own mail program.</p>
+      </header>
+      <div class="contact-grid" data-tabs="mail">
+        <div class="card tone-brand">
+          <p class="muted">Our one and only address</p>
+          <p class="contact-address"><a id="contact-address" href="mailto:obi.tirips@gmail.com">obi.tirips@gmail.com</a></p>
+          <div class="contact-actions">
+            <button class="button button-primary copy" type="button" data-copy="#contact-address" data-copied="The address is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy address</span></button>
+          </div>
+          <div class="topic-picker">
+            <p class="topics-lead">What are you writing about? Pick one to see its email template.</p>
+            <!-- Each template is the desktop app's own mail form (core-desktop Contact.Topic; WebsiteTest compares them). -->
+            <div class="topics" role="tablist" aria-label="Email templates">
+              <button class="topic tone-red" type="button" role="tab" id="topic-bug" aria-controls="template-bug" aria-selected="true"><svg class="glyph" aria-hidden="true"><use href="#g-warning"/></svg>Report a bug</button>
+              <button class="topic tone-gold" type="button" role="tab" id="topic-feature" aria-controls="template-feature" aria-selected="false" tabindex="-1"><svg class="glyph" aria-hidden="true"><use href="#g-plus"/></svg>Request a feature</button>
+              <button class="topic tone-blue" type="button" role="tab" id="topic-change" aria-controls="template-change" aria-selected="false" tabindex="-1"><svg class="glyph" aria-hidden="true"><use href="#g-swap"/></svg>Request a change</button>
+              <button class="topic tone-green" type="button" role="tab" id="topic-donation" aria-controls="template-donation" aria-selected="false" tabindex="-1"><svg class="glyph" aria-hidden="true"><use href="#g-heart"/></svg>Request to change a donation</button>
+            </div>
+          </div>
+        </div>
+        <div class="templates">
+          <article class="card mail-template tabpanel tone-red" role="tabpanel" id="template-bug" aria-labelledby="topic-bug" tabindex="0">
+            <p class="template-tag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>Email template — an example to copy</p>
+            <h3>Report a bug</h3>
+            <p class="template-note">Nothing is sent from this page. Copy the address, the subject and the message into a new email in your own mail program, answer the questions, then send it.</p>
+            <dl class="template">
+              <div class="template-line"><dt>To</dt><dd><code id="template-bug-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-to" data-copied="The address is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy</span></button></dd></div>
+              <div class="template-line"><dt>Subject</dt><dd><code id="template-bug-subject">Crypten Wallet Organizer: bug report</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-subject" data-copied="The subject is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy</span></button></dd></div>
+              <div class="template-line template-message"><dt>Message</dt><dd><pre id="template-bug-body">What happened:
+
+
+What you expected to happen:
+
+
+Steps to make it happen again:
+1. 
+
+Error log (optional): if you like, attach the error log file from the day it happened - or a .zip of several - from the folder "Show error log" opens on About. It holds no passwords, keys, files, file names or anything that identifies you. Please attach nothing else: we never need your keys, passwords or documents.
+
+--
+Your Crypten Wallet Organizer version and system (About shows the version):</pre><button class="button button-ghost copy" type="button" data-copy="#template-bug-body" data-copied="The message is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy message</span></button></dd></div>
+            </dl>
+          </article>
+          <article class="card mail-template tabpanel tone-gold" role="tabpanel" id="template-feature" aria-labelledby="topic-feature" tabindex="0">
+            <p class="template-tag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>Email template — an example to copy</p>
+            <h3>Request a feature</h3>
+            <p class="template-note">Nothing is sent from this page. Copy the address, the subject and the message into a new email in your own mail program, answer the questions, then send it.</p>
+            <dl class="template">
+              <div class="template-line"><dt>To</dt><dd><code id="template-feature-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-to" data-copied="The address is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy</span></button></dd></div>
+              <div class="template-line"><dt>Subject</dt><dd><code id="template-feature-subject">Crypten Wallet Organizer: feature request</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-subject" data-copied="The subject is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy</span></button></dd></div>
+              <div class="template-line template-message"><dt>Message</dt><dd><pre id="template-feature-body">The feature you would like:
+
+
+What it would help you do:
+
+--
+Your Crypten Wallet Organizer version and system (About shows the version):</pre><button class="button button-ghost copy" type="button" data-copy="#template-feature-body" data-copied="The message is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy message</span></button></dd></div>
+            </dl>
+          </article>
+          <article class="card mail-template tabpanel tone-blue" role="tabpanel" id="template-change" aria-labelledby="topic-change" tabindex="0">
+            <p class="template-tag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>Email template — an example to copy</p>
+            <h3>Request a change</h3>
+            <p class="template-note">Nothing is sent from this page. Copy the address, the subject and the message into a new email in your own mail program, answer the questions, then send it.</p>
+            <dl class="template">
+              <div class="template-line"><dt>To</dt><dd><code id="template-change-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-change-to" data-copied="The address is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy</span></button></dd></div>
+              <div class="template-line"><dt>Subject</dt><dd><code id="template-change-subject">Crypten Wallet Organizer: change request</code><button class="button button-ghost copy" type="button" data-copy="#template-change-subject" data-copied="The subject is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy</span></button></dd></div>
+              <div class="template-line template-message"><dt>Message</dt><dd><pre id="template-change-body">What should work differently:
+
+
+How it works now, and why that is a problem:
+
+--
+Your Crypten Wallet Organizer version and system (About shows the version):</pre><button class="button button-ghost copy" type="button" data-copy="#template-change-body" data-copied="The message is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy message</span></button></dd></div>
+            </dl>
+          </article>
+          <article class="card mail-template tabpanel tone-green" role="tabpanel" id="template-donation" aria-labelledby="topic-donation" tabindex="0">
+            <p class="template-tag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>Email template — an example to copy</p>
+            <h3>Request to change a donation</h3>
+            <p class="template-note">Nothing is sent from this page. Copy the address, the subject and the message into a new email in your own mail program, answer the questions, then send it.</p>
+            <dl class="template">
+              <div class="template-line"><dt>To</dt><dd><code id="template-donation-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-donation-to" data-copied="The address is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy</span></button></dd></div>
+              <div class="template-line"><dt>Subject</dt><dd><code id="template-donation-subject">Crypten Wallet Organizer: donation change request</code><button class="button button-ghost copy" type="button" data-copy="#template-donation-subject" data-copied="The subject is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy</span></button></dd></div>
+              <div class="template-line template-message"><dt>Message</dt><dd><pre id="template-donation-body">The donation's transaction id:
+
+
+The wallet address you sent it from:
+
+
+The cryptocurrency, and the network you sent it on:
+
+
+The day you sent it:
+
+
+What went wrong, and what you would like - all of it back, or the part you did not mean to give:
+
+--
+Your Crypten Wallet Organizer version and system (About shows the version):</pre><button class="button button-ghost copy" type="button" data-copy="#template-donation-body" data-copied="The message is copied." hidden><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span>Copy message</span></button></dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+      <aside class="warning contact-warning" aria-labelledby="contact-warning-title">
+        <h3 id="contact-warning-title"><svg class="glyph" aria-hidden="true"><use href="#g-warning"/></svg>Before you write — or answer</h3>
+        <p>We will never ask for your password, your keys or your data. Write only to the address on this page, and always check who a message really comes from before you answer it, open its links or download what it sends.</p>
+        <p class="muted">For a donation sent by mistake, read <a href="#donate">the rules</a> first: they say what to send us.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot-grid">
+    <div>
+      <p><strong>Crypten Wallet Organizer</strong> <span data-version>0.0.1</span> — made by Obi Tirips, who also makes <a href="https://obi-tirips.github.io/crypten/" rel="noopener noreferrer">Crypten</a>.</p>
+      <p>This page loads nothing from anywhere else: no cookies, no trackers, no analytics, no fonts or scripts from other sites.</p>
+    </div>
+    <ul>
+      <li><a href="privacy.html">User agreement and privacy policy</a></li>
+      <li><a href="https://github.com/obi-tirips/crypten-wallet-organizer/releases" rel="noopener noreferrer">Releases on GitHub</a></li>
+      <li><a href="#home">Back to the top</a></li>
+    </ul>
+  </div>
+</footer>
+
+<p class="toast" data-toast role="status" aria-live="polite"></p>
+<script src="js/qr.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

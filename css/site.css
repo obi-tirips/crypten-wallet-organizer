@@ -306,7 +306,7 @@ strong { color: var(--text-strong); }
     font-size: 0.93rem;
 }
 .strip .glyph { color: var(--ok); }
-.strip span + span::before { content: "·"; margin-inline-end: 14px; color: var(--muted); }
+.strip > span + span::before { content: "·"; margin-inline-end: 14px; color: var(--muted); }
 
 /* ---- What it is: the promises ---- */
 
@@ -608,6 +608,8 @@ strong { color: var(--text-strong); }
 /* ---- privacy.html ---- */
 
 .agreement .card + .card { margin-top: 14px; }
+/* As large as its longest word fits: Dutch's was wider than a phone. */
+.agreement h1 { font-size: clamp(1.45rem, 7vw, 2rem); }
 .agreement h2 { font-size: 1.15rem; }
 
 /* ---- Motion, only while the system allows it ---- */
@@ -631,11 +633,8 @@ strong { color: var(--text-strong); }
     .donate { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-width: 920px) {
-    .hero-grid { grid-template-columns: minmax(0, 1fr); }
-    .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .warning-points { grid-template-columns: minmax(0, 1fr); }
-    .contact-grid { grid-template-columns: minmax(0, 1fr); }
+/* The bar's sections fold behind the menu button while the longest of them, Russian's, still keep to one line. */
+@media (max-width: 1040px) {
     .bar .menu-button { display: inline-flex; margin-inline-start: auto; }
     .js .nav { display: none; }
     .js .nav.is-open {
@@ -644,6 +643,10 @@ strong { color: var(--text-strong); }
         top: 100%;
         left: 0;
         right: 0;
+        /* No higher than the window under the bar (100% is the bar), or a phone held sideways never reaches the last links. */
+        max-height: calc(100dvh - 100%);
+        overflow-y: auto;
+        overscroll-behavior: contain;
         padding: 10px 20px 18px;
         background: var(--deep);
         box-shadow: var(--shadow);
@@ -653,6 +656,13 @@ strong { color: var(--text-strong); }
     .no-js .bar-inner { flex-wrap: wrap; padding-bottom: 8px; }
     .no-js .nav ul { flex-direction: row; flex-wrap: wrap; }
     .no-js .bar .menu-button { display: none; }
+}
+
+@media (max-width: 920px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .warning-points { grid-template-columns: minmax(0, 1fr); }
+    .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 680px) {
@@ -715,8 +725,8 @@ strong { color: var(--text-strong); }
     overflow-y: auto;
     border-radius: 14px;
     border: 1px solid var(--edge);
-    background: var(--glass-strong);
-    backdrop-filter: blur(14px);
+    /* Solid: the bar it hangs from is blurred already, and a blur inside a blur shows the page's words through. */
+    background: var(--deep);
     box-shadow: var(--shadow);
 }
 .language-list a {
@@ -734,6 +744,26 @@ strong { color: var(--text-strong); }
     box-shadow: inset 0 0 0 1px var(--edge);
 }
 
+/* A phone's bar holds the brand and three buttons: the menu's word and the language's code are left to a screen reader. */
+@media (max-width: 540px) {
+    .bar-inner { gap: 8px; }
+    .bar .menu-button { width: 44px; padding: 0; gap: 0; font-size: 0; }
+    .menu-button .glyph { width: 22px; height: 22px; }
+    .language-toggle { justify-content: center; }
+    .language-code { display: none; }
+    /* The list as wide as the bar, whichever way the language is written. */
+    .language-menu { position: static; }
+    .language-list { inset-inline: 20px; width: auto; max-width: none; }
+    .page-top { position: relative; }
+    .page-top .language-list { inset-inline: 0; }
+    /* As large as the longest words fit: Swedish's and Greek's, and Norwegian's, the longest of all. */
+    .hero h1 { font-size: clamp(1.4rem, 8.4vw, 2.3rem); }
+    :root:lang(nb) .hero h1 { font-size: clamp(1.2rem, 6.8vw, 2.3rem); }
+    .contact-address { font-size: clamp(1.15rem, 6vw, 1.4rem); }
+    .tile { padding-inline: 8px; }
+    :root:lang(el) .tiles { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* The privacy page's top line: the brand, and the language menu at the other end. */
 .page-top {
     display: flex;
@@ -745,6 +775,13 @@ strong { color: var(--text-strong); }
 
 /* The translated user agreements' first line (docs/LANGUAGES.md, phase 2): the English text prevails. */
 .agreement-translated { margin: 0 0 18px; }
+
+/* ---- Where a line may end: Japanese between its phrases (a browser that knows them), Korean between its words ----
+   ---- and never inside a Thai word a browser's dictionary cuts in two (WebsitePages marks it) ----------------------- */
+
+:root:lang(ja) { word-break: auto-phrase; line-break: strict; }
+:root:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+.whole { white-space: nowrap; }
 
 /* ==== Joined scripts (docs/LANGUAGES.md, "The website"): Arabic, Lebanese and Urdu ================================ */
 /* Their letters join. Space between letters pulls them apart, and the monospace fonts hold none of their joined forms
@@ -758,4 +795,11 @@ strong { color: var(--text-strong); }
 
 :root:is(:lang(ar), :lang(ur)) :is(.template-message pre, code[data-i18n]) {
     font-family: var(--font);
+}
+
+/* A command, a file's name or a hash keeps its own order there: "openssl dgst -sha3-512 <file>" otherwise lost its last
+   sign to the line's other end. */
+:root:is(:lang(ar), :lang(ur)) code:not([data-i18n]) {
+    direction: ltr;
+    unicode-bidi: isolate;
 }

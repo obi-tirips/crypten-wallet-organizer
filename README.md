@@ -12,17 +12,17 @@ This repository holds the organizer's website, served by GitHub Pages, and its d
 
 ## Download
 
-Version 0.0.3 is for Windows and Linux, in
-[release v0.0.3](https://github.com/obi-tirips/crypten-wallet-organizer/releases/tag/v0.0.3); the Android app will come
+Version 0.0.4 is for Windows and Linux, in
+[release v0.0.4](https://github.com/obi-tirips/crypten-wallet-organizer/releases/tag/v0.0.4); the Android app will come
 through Google Play.
 
 | File | What it is | Needs |
 |---|---|---|
-| `crypten-wallet-organizer_v0.0.3_embeddedJRE27.exe` | Installer: the app with its own Java, into Program Files, uninstalled from Windows' settings | nothing |
-| `crypten-wallet-organizer_v0.0.3_embeddedJRE27.zip` | Portable: unzip anywhere and run `CryptenWalletOrganizer.exe`; nothing is installed | nothing |
-| `crypten-wallet-organizer_v0.0.3.exe` | Launcher: a small download that runs on the Java on your computer | Java 25 or newer |
-| `crypten-wallet-organizer_v0.0.3.jar` | The app in one jar, with JavaFX for Windows: `java -jar crypten-wallet-organizer_v0.0.3.jar` | Java 25 or newer |
-| `crypten-wallet-organizer_v0.0.3_linux.jar` | Linux (x64): the app in one jar, with JavaFX for Linux | Java 25 or newer |
+| `crypten-wallet-organizer_v0.0.4_embeddedJRE27.exe` | Installer: the app with its own Java, into Program Files, uninstalled from Windows' settings | nothing |
+| `crypten-wallet-organizer_v0.0.4_embeddedJRE27.zip` | Portable: unzip anywhere and run `CryptenWalletOrganizer.exe`; nothing is installed | nothing |
+| `crypten-wallet-organizer_v0.0.4.exe` | Launcher: a small download that runs on the Java on your computer | Java 25 or newer |
+| `crypten-wallet-organizer_v0.0.4.jar` | The app in one jar, with JavaFX for Windows: `java -jar crypten-wallet-organizer_v0.0.4.jar` | Java 25 or newer |
+| `crypten-wallet-organizer_v0.0.4_linux.jar` | Linux (x64): the app in one jar, with JavaFX for Linux | Java 25 or newer |
 
 Before your first start: nothing can be opened without **both** the key file and its password. Keep a copy of your key
 file somewhere safe, never forget its password, and make an encrypted export of your workspace now and then.

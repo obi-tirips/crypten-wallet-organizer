@@ -242,6 +242,18 @@
         });
     }
 
+    /* ---- Our apps: the browser opens and closes the panel (README.md, "Our apps"); a card pressed closes it too, so it
+       is shut when the visitor comes back ---- */
+
+    const appsPanel = $("[data-apps-panel]");
+    if (appsPanel && appsPanel.hidePopover) {
+        appsPanel.addEventListener("click", (event) => {
+            if (event.target.closest("a")) {
+                appsPanel.hidePopover();
+            }
+        });
+    }
+
     /* ---- Tabs: the visitor's system among the downloads, the cryptocurrencies among the wallets ---- */
 
     function setupTabs(container, first) {
@@ -406,7 +418,7 @@
 
     /* ---- The section in view, marked in the menu ---- */
 
-    const links = $$("#site-nav a[href^='#']");
+    const links = $$("#site-nav > ul a[href^='#']");
     if ("IntersectionObserver" in window && links.length) {
         const byId = new Map(links.map((link) => [link.getAttribute("href").slice(1), link]));
         const watcher = new IntersectionObserver((entries) => {

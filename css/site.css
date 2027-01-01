@@ -874,12 +874,12 @@ strong { color: var(--text-strong); }
 
 .apps-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
     min-height: 0;
     margin: 0;
     /* Room for a lifted card and its glow, which the edge of a list that scrolls would cut off. */
-    padding: 8px 24px 26px;
+    padding: 8px 20px 26px;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -1027,6 +1027,14 @@ strong { color: var(--text-strong); }
         animation-delay: 0.12s;
     }
 
+    .apps-panel:popover-open .apps-grid > li:nth-child(4) {
+        animation-delay: 0.18s;
+    }
+
+    .apps-panel:popover-open .apps-grid > li:nth-child(5) {
+        animation-delay: 0.24s;
+    }
+
     @keyframes app-rise {
         from {
             opacity: 0;
@@ -1051,7 +1059,28 @@ strong { color: var(--text-strong); }
     }
 }
 
-/* Two cards beside each other would leave the third alone: one under the other, as wide as the window. */
+/* Five cards beside each other want a wide window. Below that three and two, the two in the middle of their row, so that no card stands
+   alone in one; and in a narrow window one under the other. */
+@media (820px < width < 1220px) {
+    .apps-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 18px;
+        padding-inline: 24px;
+    }
+
+    .apps-grid > li {
+        grid-column: span 2;
+    }
+
+    .apps-grid > li:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+
+    .app-banner {
+        aspect-ratio: 960 / 380;
+    }
+}
+
 @media (max-width: 820px) {
     .apps-grid {
         grid-template-columns: minmax(0, 1fr);
